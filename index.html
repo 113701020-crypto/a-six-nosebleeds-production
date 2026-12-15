@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B0E">
+  <title>SIX-NOSEBLEEDS-PRODUCTION</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+
+    body {
+      margin: 0;
+      background: #0B0B0E;
+      color: #FFFFFF;
+      font: 16px/1.6 Arial, "Noto Sans TC", sans-serif;
+    }
+
+    a { color: #FF7EB3; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #0B0B0E;
+      border-bottom: 1px solid #26262E;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 16px;
+    }
+
+    .brand-logo { display: block; width: 120px; height: auto; }
+    .links { display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; }
+    .links a { color: #FFFFFF; font-weight: bold; text-decoration: none; }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: 75vh;
+      text-align: center;
+      background:
+        repeating-linear-gradient(120deg, transparent 0 39px, rgba(255,255,255,0.03) 40px 41px),
+        radial-gradient(circle, rgba(255,126,179,0.22), transparent 55%),
+        linear-gradient(135deg, #09090C, #1C1017, #361324);
+      border-bottom: 1px solid #FF7EB3;
+    }
+
+    .wrap, .hero-inner { width: 92%; max-width: 1120px; margin: 0 auto; }
+    .hero-inner { padding: 55px 0; }
+    .hero-logo { width: 100%; max-width: 680px; height: auto; }
+    .hero p { color: #E2E8F0; font-size: 20px; font-weight: bold; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .hero .actions { justify-content: center; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 19px;
+      border: 1px solid #FF7EB3;
+      background: #FF7EB3;
+      color: #0B0B0E;
+      border-radius: 4px;
+      font: inherit;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { filter: brightness(1.12); }
+    .btn:disabled { opacity: 0.6; cursor: default; }
+    .secondary { background: #1E1E24; color: #FFFFFF; border-color: #E2E8F0; }
+
+    .block { padding: 55px 0; border-bottom: 1px solid #26262E; }
+    .block h2 { margin: 0 0 20px; text-align: center; font-size: 36px; line-height: 1.2; }
+    .intro { text-align: center; }
+    .intro p { max-width: 680px; margin: 15px auto; color: #D4D4DC; }
+    .intro strong { color: #FF7EB3; }
+
+    .campaign-image {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .grid { display: flex; gap: 16px; }
+    .card { flex: 1; min-width: 0; background: #141418; border: 1px solid #2A2A32; }
+    .card:hover { box-shadow: 0 0 18px #543348; }
+    .candidate-image { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .poster { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; }
+    .poster h3 { margin: 0; font-size: 24px; }
+    .num { font-size: 34px; font-weight: bold; }
+    .card-body { padding: 16px; color: #B4B4BE; }
+    .slogan { font-weight: bold; }
+    .scores { margin: 18px 0; }
+
+    .scores div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px;
+      margin: 5px 0;
+      background: #0B0B0E;
+      color: #FFFFFF;
+      border: 1px solid #2A2A32;
+      font-weight: bold;
+    }
+
+    .scores dt { white-space: nowrap; }
+    .scores dd { width: 26px; margin: 0; text-align: right; }
+    .score-track { flex: 1; display: flex; gap: 3px; margin-left: 3px; }
+    .score-track span { flex: 1; height: 10px; background: #666671; }
+
+    .platform-btn {
+      display: block;
+      margin: 16px auto 0;
+      background: #1E1E24;
+      color: #FFFFFF;
+    }
+
+    .platform-btn:hover { background: #FFFFFF; color: #0B0B0E; }
+    #ballot, #results .wrap { max-width: 740px; margin: 0 auto; }
+    fieldset { border: 0; padding: 0; margin: 0; }
+    .choose { display: block; padding: 10px; margin: 10px 0; background: #141418; cursor: pointer; }
+    .choose input { margin-right: 9px; }
+    .status { color: #FF7EB3; }
+
+    .results { padding: 12px 18px; margin-bottom: 16px; background: #141418; border: 1px solid #26262E; }
+    .row { margin: 16px 0; }
+    .result-label { display: flex; justify-content: space-between; gap: 12px; font-weight: bold; }
+
+    .film-player { max-width: 900px; margin: 24px auto 0; text-align: center; }
+    .film-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000000; }
+    .crew-grid { display: flex; flex-wrap: wrap; padding: 0; margin: 28px 0 0; list-style: none; text-align: center; }
+    .crew-grid li { width: 25%; padding: 16px 8px; }
+    .crew-grid img { width: 100%; max-width: 120px; height: 120px; object-fit: contain; }
+    .crew-grid h3 { margin: 6px 0; }
+    .crew-grid p { margin: 0; color: #B4B4BE; }
+    .end-credits { padding: 24px 0; background: #000000; color: #FFF1CD; text-align: center; text-shadow: 0 0 5px #A34F25; }
+    .end-credits p { margin: 4px 0; }
+
+    .vote-photo-dialog {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      overflow: auto;
+      padding: 25px 16px;
+      background: rgba(0,0,0,0.82);
+    }
+
+    .popup {
+      max-width: 420px;
+      margin: 12vh auto 0;
+      padding: 20px;
+      background: #141418;
+      border: 2px solid #FF7EB3;
+      border-radius: 4px;
+    }
+
+    .popup h2 { margin-top: 0; color: #FF7EB3; }
+    .popup img { display: block; width: 100%; max-height: 50vh; object-fit: contain; margin-bottom: 16px; }
+    #vote-photo { text-align: center; }
+
+    @media (max-width: 760px) {
+      .nav { flex-direction: column; align-items: stretch; gap: 8px; }
+      .block { padding: 38px 0; }
+      .block h2 { font-size: 28px; }
+      .hero { min-height: 60vh; }
+      .grid { flex-direction: column; }
+      .crew-grid li { width: 50%; }
+    }
+    .result-track { height: 12px; margin-top: 6px; background: #26262E; }
+    .result-fill { width: 0; height: 100%; transition: width 0.3s; }
+    .vote-heads { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .vote-heads img { flex: 0 0 56px; width: 56px; height: 56px; object-fit: contain; }
+    #kr-heads img { transform: scale(1.14); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#top"><img class="brand-logo" alt="六鼻血" src="logo.png" width="290" height="127"></a>
+      <div class="links">
+        <a href="#about">節目介紹</a><a href="#poster">競選海報</a><a href="#candidates">戰力分析</a><a href="#vote">隊長投票</a><a href="#results">開票看板</a><a href="#film">正片</a><a href="#crew">製作分工</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <h1><img class="hero-logo" alt="六鼻血 誰是亞洲舞神" src="banner.png" width="780" height="437"></h1>
+        <p>人人都有機會，但隊長只有一個</p>
+        <div class="actions">
+          <a class="btn" href="#candidates">認識候選人</a><a class="btn secondary" href="#film">觀看正片</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="block">
+      <div class="wrap intro">
+        <h2>節目介紹</h2>
+        <div>
+          <p>期末舞蹈大戰一觸即發！為了搶下全場唯一的「<strong>小組 C 位</strong>」，來自台、韓、美三地的頂尖高校生正式宣戰。</p>
+          <p>這裡沒有謙讓，只有各自為王的舞台野心！究竟誰能用實力讓全場甘拜下風、看到六鼻血？先聽聽她們的拉票宣言，再投下你神聖的一票！</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="poster" class="block">
+      <div class="wrap">
+        <h2>競選海報</h2>
+        <img class="campaign-image" alt="《六鼻血 誰是亞洲舞神》正式海報"
+          src="poster.jpg" width="1273" height="1800">
+      </div>
+    </section>
+
+    <section id="candidates" class="block">
+      <div class="wrap">
+        <h2>候選人戰力分析</h2>
+        <div class="grid">
+          <article class="card" data-candidate="tw">
+            <img class="candidate-image" alt="柳義氣角色照"
+              src="tw.jpg">
+            <div class="poster">
+              <span class="num">01</span>
+              <h3>柳義氣</h3>
+            </div>
+            <div class="card-body">
+              <p class="slogan">「音樂下了，全場都得聽我的！」</p>
+              <p>全身包手氣場強到路人都想讓道，講話超直接但對自己人絕對力挺到底。</p>
+              <dl class="scores">
+                <div>
+                  <dt>義氣值</dt><dd data-score="89"><span>89</span></dd><span class="score-track"><span class="score-track-placeholder" data-width="89"></span></span>
+                </div>
+                <div>
+                  <dt>輸贏值</dt><dd data-score="89"><span>89</span></dd><span class="score-track"><span class="score-track-placeholder" data-width="89"></span></span>
+                </div>
+                <div>
+                  <dt>舞蹈值</dt><dd><span>？</span></dd><span class="score-track"><span class="score-track-placeholder" data-width="0"></span></span>
+                </div>
+              </dl>
+              <button class="btn platform-btn" type="button">看柳義氣的 C 位政見</button>
+            </div>
+          </article>
+          <article class="card" data-candidate="kr">
+            <img class="candidate-image" alt="黃不禮志角色照"
+              src="kr.jpg">
+            <div class="poster">
+              <span class="num">02</span>
+              <h3>黃不禮志</h3>
+            </div>
+            <div class="card-body">
+              <p class="slogan">「一秒都不能差，這就是 K-pop 的尊嚴。」</p>
+              <p>髮捲永遠黏在額頭上，梳子跟氣墊粉餅離身超過三秒就會焦慮。</p>
+              <dl class="scores">
+                <div>
+                  <dt>西八值</dt><dd data-score="87"><span>87</span></dd><span class="score-track"><span class="score-track-placeholder" data-width="87"></span></span>
+                </div>
+                <div>
+                  <dt>愛豆值</dt><dd data-score="78"><span>78</span></dd><span class="score-track"><span class="score-track-placeholder" data-width="78"></span></span>
+                </div>
+                <div>
+                  <dt>舞蹈值</dt><dd><span>？</span></dd><span class="score-track"><span class="score-track-placeholder" data-width="0"></span></span>
+                </div>
+              </dl>
+              <button class="btn platform-btn" type="button">看黃不禮志的 C 位政見</button>
+            </div>
+          </article>
+          <article class="card" data-candidate="us">
+            <img class="candidate-image" alt="香奈噁角色照"
+              src="us.jpg">
+            <div class="poster">
+              <span class="num">03</span>
+              <h3>香奈噁</h3>
+            </div>
+            <div class="card-body">
+              <p class="slogan">「鏡頭只會拍我，其他人請借過。」</p>
+              <p>頂著一副隨時要翻白眼的厭世臉，靠著超長美甲跟浮誇手勢走跳校園。</p>
+              <dl class="scores">
+                <div>
+                  <dt>自戀值</dt><dd data-score="67"><span>67</span></dd><span class="score-track"><span class="score-track-placeholder" data-width="67"></span></span>
+                </div>
+                <div>
+                  <dt>指甲值</dt><dd><span>∞</span></dd><span class="score-track"><span class="score-track-placeholder" data-width="100"></span></span>
+                </div>
+                <div>
+                  <dt>舞蹈值</dt><dd><span>？</span></dd><span class="score-track"><span class="score-track-placeholder" data-width="0"></span></span>
+                </div>
+              </dl>
+              <button class="btn platform-btn" type="button">看香奈噁的 C 位政見</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vote" class="block">
+      <div class="wrap">
+        <h2>隊長投票所</h2>
+        <form id="ballot">
+          <fieldset>
+            <legend>選一組你最想支持的候選人，再送出選票。</legend>
+            <label class="choose"><input type="radio" name="candidate" value="tw" required> 01 柳義氣</label>
+            <label class="choose"><input type="radio" name="candidate" value="kr" required> 02 黃不禮志</label>
+            <label class="choose"><input type="radio" name="candidate" value="us" required> 03 香奈噁</label>
+            <button class="btn" id="submit-vote" type="submit">送出投票</button>
+            <p class="status" id="vote-status"></p>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <section id="results" class="block">
+      <div class="wrap">
+        <h2>開票看板</h2>
+        <p id="result-status">讀取票數中…</p>
+        <div class="results">
+          <div class="row">
+            <div class="result-label"><span>柳義氣</span><span id="tw-count">0 票</span></div>
+            <div class="result-track"><div class="result-fill" id="tw-bar" style="background: #B05CE8"></div></div>
+            <div class="vote-heads" id="tw-heads"></div>
+          </div>
+          <div class="row">
+            <div class="result-label"><span>黃不禮志</span><span id="kr-count">0 票</span></div>
+            <div class="result-track"><div class="result-fill" id="kr-bar" style="background: #9DE8F4"></div></div>
+            <div class="vote-heads" id="kr-heads"></div>
+          </div>
+          <div class="row">
+            <div class="result-label"><span>香奈噁</span><span id="us-count">0 票</span></div>
+            <div class="result-track"><div class="result-fill" id="us-bar" style="background: #FF78BF"></div></div>
+            <div class="vote-heads" id="us-heads"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="film" class="block">
+      <div class="wrap">
+        <h2>正片放映室</h2>
+        <div class="film-player">
+          <iframe
+            src="https://www.youtube.com/embed/Ueh9Ei8S1t8"
+            title="六鼻血 誰是亞洲舞神 正片"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen>
+          </iframe>
+          <p><a href="https://youtu.be/Ueh9Ei8S1t8" target="_blank" rel="noopener">在 YouTube 觀看</a></p>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="crew" class="block">
+      <div class="wrap">
+        <h2>製作分工</h2>
+        <ul class="crew-grid">
+          <li>
+            <img alt="" width="120" height="120" src="tw-head.png">
+            <h3>柳淇悅</h3>
+            <p>編劇、演員、攝影、網頁設計</p>
+          </li>
+          <li>
+            <img alt="" width="120" height="120" src="us-head.png">
+            <h3>蔡岳孜</h3>
+            <p>編劇、演員、攝影、海報設計</p>
+          </li>
+          <li>
+            <img alt="" width="120" height="120" src="kr-head-1.png">
+            <h3>黃意臻</h3>
+            <p>編劇、演員、攝影、導演、剪輯</p>
+          </li>
+          <li>
+            <img alt="" width="120" height="120" src="kr-head-2.png">
+            <h3>黃霆翊</h3>
+            <p>編劇、演員、攝影、導演、剪輯</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer end-credits">
+    <div class="wrap">
+      <p lang="zh-Hant">六鼻血</p>
+      <p lang="en">A SIX NOSEBLEEDS PRODUCTION</p>
+      <p lang="en">© 2026 SIX NOSEBLEEDS</p>
+      <p lang="en">All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div class="vote-photo-dialog" id="vote-photo"><div class="popup">
+    <h2 id="vote-photo-title"></h2>
+      <img id="voted-candidate-image" alt="">
+    <button class="btn close-popup" type="button">關閉</button>
+  </div></div>
+
+  <div class="vote-photo-dialog" id="platform-dialog"><div class="popup">
+    <h2 id="platform-title"></h2>
+    <p id="platform-copy"></p>
+    <button class="btn close-popup" type="button">關閉</button>
+  </div></div>
+
+  <script>
+    const platforms = {
+      tw: '還在猶豫要投誰？甘安捏？投我柳義氣就對了啦，當選我直接幫你們把全場氣氛炒到最炸，以後誰敢欺負你們報我名字我罩到底，甘蝦啦！',
+      kr: '阿尼～各位親辜！你們的眼睛值得最好的待遇！投我當 C 位～絕對還給你們 0.01 秒都不差的視覺淨化！',
+      us: 'Oh my god，別再浪費時間看那些 Boring 的路人了！投我一票，Literally 讓你們的版面瞬間升級好萊塢紅毯，Okay？',
+    };
+    const platformDialog = document.querySelector('#platform-dialog');
+    document.querySelectorAll('.platform-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.card');
+        const name = card.querySelector('h3').textContent;
+        const color = candidates[card.dataset.candidate][1];
+        platformDialog.querySelector('.popup').style.borderColor = color;
+        document.getElementById('platform-title').style.color = color;
+        platformDialog.querySelector('.close-popup').style.backgroundColor = color;
+        document.querySelector('#platform-title').textContent = name + '的 C 位政見';
+        document.querySelector('#platform-copy').textContent = platforms[card.dataset.candidate];
+        platformDialog.style.display = 'block';
+        platformDialog.querySelector('.close-popup').focus();
+      });
+    });
+
+    document.querySelectorAll('.close-popup').forEach(button => {
+      button.onclick = function () {
+        button.closest('.vote-photo-dialog').style.display = 'none';
+      };
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.vote-photo-dialog').forEach(popup => {
+          popup.style.display = 'none';
+        });
+      }
+    });
+
+
+    const candidates = {tw:['柳義氣','#B05CE8'], kr:['黃不禮志','#9DE8F4'], us:['香奈噁','#FF78BF']};
+    document.querySelectorAll('.card').forEach(card => {
+      const color = candidates[card.dataset.candidate][1];
+      card.style.borderColor = color;
+      card.querySelector('.poster').style.backgroundColor = color;
+      card.querySelector('.slogan').style.color = color;
+      card.querySelector('.platform-btn').style.borderColor = color;
+
+      card.querySelectorAll('.scores div').forEach(row => {
+        row.style.borderColor = color;
+        const track = row.querySelector('.score-track');
+        const width = Number(track.firstElementChild.dataset.width);
+        track.textContent = '';
+        for (let i = 0; i < 10; i++) {
+          const block = document.createElement('span');
+          block.dataset.fill = i < Math.round(width / 10) ? color : '';
+          track.appendChild(block);
+        }
+      });
+    });
+
+    const scoreRows = document.querySelectorAll('.scores div');
+    scoreRows.forEach(row => {
+      const value = row.querySelector('[data-score] span');
+      if (value) value.textContent = '0';
+    });
+    function showScores() {
+      scoreRows.forEach(row => {
+        if (row.dataset.shown || row.getBoundingClientRect().top > window.innerHeight) return;
+        row.dataset.shown = 'yes';
+        const score = row.querySelector('[data-score]');
+        if (score) {
+          let number = 0;
+          const target = Number(score.dataset.score);
+          const timer = setInterval(() => {
+            number = Math.min(number + 5, target);
+            score.firstElementChild.textContent = number;
+            if (number === target) clearInterval(timer);
+          }, 24);
+        }
+        row.querySelectorAll('.score-track span').forEach((block, index) => {
+          setTimeout(() => { block.style.backgroundColor = block.dataset.fill; }, index * 45);
+        });
+      });
+    }
+    window.addEventListener('scroll', showScores);
+    showScores();
+
+    const votesUrl = 'https://six-nosebleeds-production-default-rtdb.firebaseio.com/votes.json';
+    const votedKey = 'six-nosebleeds-firebase-vote';
+    const ballot = document.getElementById('ballot');
+    const voteButton = document.getElementById('submit-vote');
+    const voteStatus = document.getElementById('vote-status');
+    const resultStatus = document.getElementById('result-status');
+    let hasVoted = localStorage.getItem(votedKey) === 'yes';
+    let sendingVote = false;
+
+    function voteCount(counts, candidate) {
+      const count = counts[candidate];
+      return Number.isSafeInteger(count) && count >= 0 ? count : 0;
+    }
+
+    const headPictures = {
+      tw: ['tw-head.png'],
+      kr: ['kr-head-1.png', 'kr-head-2.png'],
+      us: ['us-head.png']
+    };
+
+    function showHeads(candidate, count) {
+      const row = document.getElementById(candidate + '-heads');
+      const pictures = headPictures[candidate];
+      if (row.children.length === count) return;
+
+      row.textContent = '';
+      for (let i = 0; i < count; i++) {
+        const head = document.createElement('img');
+        head.src = pictures[i % pictures.length];
+        head.alt = '';
+        row.appendChild(head);
+      }
+    }
+
+    function showCounts(counts) {
+      const total = voteCount(counts, 'tw') + voteCount(counts, 'kr') + voteCount(counts, 'us');
+      for (const candidate of ['tw', 'kr', 'us']) {
+        const count = voteCount(counts, candidate);
+        showHeads(candidate, count);
+        document.getElementById(candidate + '-count').textContent = count + ' 票';
+        document.getElementById(candidate + '-bar').style.width =
+          (total ? count / total * 100 : 0) + '%';
+      }
+      resultStatus.textContent = '共 ' + total + ' 票';
+    }
+
+    async function refreshVotes() {
+      try {
+        const response = await fetch(votesUrl, {cache: 'no-store'});
+        if (!response.ok) throw new Error('讀取失敗');
+        const counts = await response.json();
+        if (!sendingVote) showCounts(counts || {});
+      } catch {
+        resultStatus.textContent = '目前無法讀取票數，稍後會再試。';
+      }
+    }
+
+    async function addVote(candidate) {
+      const read = await fetch(votesUrl, {cache: 'no-store'});
+      if (!read.ok) throw new Error('讀取票數失敗');
+
+      const counts = (await read.json()) || {};
+      const nextCount = voteCount(counts, candidate) + 1;
+      const write = await fetch(votesUrl, {
+        method: 'PATCH',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({[candidate]: nextCount})
+      });
+      if (!write.ok) throw new Error('寫入票數失敗');
+
+      counts[candidate] = nextCount;
+      return counts;
+    }
+
+    function showVotePhoto(candidate) {
+      const messages = {tw: '多謝多謝 🙄🙄', kr: '康桑哈米達 😘', us: '栓Q~ 💅💅'};
+      const popup = document.getElementById('vote-photo');
+      const photo = document.getElementById('voted-candidate-image');
+      photo.src = candidate + '.jpg';
+      photo.alt = candidates[candidate][0] + '的謝票照';
+      document.getElementById('vote-photo-title').textContent = messages[candidate];
+      popup.style.display = 'block';
+      popup.querySelector('.close-popup').focus();
+    }
+
+    if (hasVoted) {
+      voteButton.disabled = true;
+      voteStatus.textContent = '這個瀏覽器已經投過票。';
+    }
+
+    ballot.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (hasVoted || sendingVote || localStorage.getItem(votedKey) === 'yes') {
+        voteStatus.textContent = '這個瀏覽器已經投過票，或選票正在送出。';
+        return;
+      }
+
+      const selected = ballot.querySelector('input[name="candidate"]:checked');
+      if (!selected) return;
+
+      sendingVote = true;
+      voteButton.disabled = true;
+      voteStatus.textContent = '正在送出選票…';
+      try {
+        const counts = await addVote(selected.value);
+        hasVoted = true;
+        localStorage.setItem(votedKey, 'yes');
+        showCounts(counts);
+        voteStatus.textContent = '投票成功！';
+        showVotePhoto(selected.value);
+      } catch {
+        voteStatus.textContent = '投票沒有完成，請稍後再試。';
+      } finally {
+        sendingVote = false;
+        voteButton.disabled = hasVoted;
+      }
+    });
+
+    refreshVotes();
+    setInterval(refreshVotes, 3000);
+  </script>
+</body>
+</html>
