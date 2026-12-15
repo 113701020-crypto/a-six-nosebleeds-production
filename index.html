@@ -176,8 +176,6 @@
       .grid { flex-direction: column; }
       .crew-grid li { width: 50%; }
     }
-    .result-track { height: 12px; margin-top: 6px; background: #26262E; }
-    .result-fill { width: 0; height: 100%; transition: width 0.3s; }
     .vote-heads { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .vote-heads img { flex: 0 0 56px; width: 56px; height: 56px; object-fit: contain; }
     #kr-heads img { transform: scale(1.14); }
@@ -326,17 +324,14 @@
         <div class="results">
           <div class="row">
             <div class="result-label"><span>柳義氣</span><span id="tw-count">0 票</span></div>
-            <div class="result-track"><div class="result-fill" id="tw-bar" style="background: #B05CE8"></div></div>
             <div class="vote-heads" id="tw-heads"></div>
           </div>
           <div class="row">
             <div class="result-label"><span>黃不禮志</span><span id="kr-count">0 票</span></div>
-            <div class="result-track"><div class="result-fill" id="kr-bar" style="background: #9DE8F4"></div></div>
             <div class="vote-heads" id="kr-heads"></div>
           </div>
           <div class="row">
             <div class="result-label"><span>香奈噁</span><span id="us-count">0 票</span></div>
-            <div class="result-track"><div class="result-fill" id="us-bar" style="background: #FF78BF"></div></div>
             <div class="vote-heads" id="us-heads"></div>
           </div>
         </div>
@@ -534,8 +529,6 @@
         const count = voteCount(counts, candidate);
         showHeads(candidate, count);
         document.getElementById(candidate + '-count').textContent = count + ' 票';
-        document.getElementById(candidate + '-bar').style.width =
-          (total ? count / total * 100 : 0) + '%';
       }
       resultStatus.textContent = '共 ' + total + ' 票';
     }
